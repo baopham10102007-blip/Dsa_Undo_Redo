@@ -42,9 +42,7 @@ public class DocumentService {
 
         int lineNumber = 1;
 
-        for (LineNode node = document.getHead();
-             node != null;
-             node = node.getNext()) {
+        for (LineNode node = document.getHead(); node != null; node = node.getNext()) {
 
             if (node.getText().contains(keyword)) {
                 result.add(lineNumber);
@@ -91,9 +89,7 @@ public class DocumentService {
     }
 
     // thay the tat ca cac lan xuat hien
-    public int replaceAll(
-            String target,
-            String replacement) {
+    public int replaceAll(String target, String replacement) {
 
         if (target == null || target.isEmpty()) {
             throw new IllegalArgumentException("Tu khoa can thay khong duoc rong");
@@ -107,9 +103,7 @@ public class DocumentService {
 
         int totalReplacements = 0;
 
-        for (LineNode node = document.getHead();
-             node != null;
-             node = node.getNext()) {
+        for (LineNode node = document.getHead(); node != null; node = node.getNext()) {
 
             String oldText = node.getText();
 
@@ -123,10 +117,7 @@ public class DocumentService {
                     index += target.length();
                 }
 
-                String newText = oldText.replace(
-                        target,
-                        replacement
-                );
+                String newText = oldText.replace(target,replacement);
 
                 EditLineCommand command =new EditLineCommand(node, oldText, newText);
 
@@ -152,10 +143,7 @@ public class DocumentService {
     // 4. Mo file
     public void openFile(Path path) throws IOException {
 
-        List<String> lines = Files.readAllLines(
-                path,
-                StandardCharsets.UTF_8
-        );
+        List<String> lines = Files.readAllLines(path,StandardCharsets.UTF_8);
 
         // xoa lich su Undo/Redo cua tai lieu cu
         historyManager.resetAll();
@@ -178,9 +166,7 @@ public class DocumentService {
         List<String> lines = new ArrayList<>();
 
         // Duyet danh sach lien ket tu dau den cuoi
-        for (LineNode node = document.getHead();
-             node != null;
-             node = node.getNext()) {
+        for (LineNode node = document.getHead(); node != null; node = node.getNext()) {
 
             lines.add(node.getText());
         }
