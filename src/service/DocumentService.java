@@ -20,26 +20,22 @@ public class DocumentService {
 
     private Path currentFile;
 
-    public DocumentService(
-            LineDoublyLinkedList document,
-            HistoryManager historyManager) {
+    public DocumentService(LineDoublyLinkedList document, HistoryManager historyManager) {
 
         this.document = document;
         this.historyManager = historyManager;
     }
 
-    // Lay duong dan file hien tai
+    // lay duong dan file hien tai
     public Path getCurrentFile() {
         return currentFile;
     }
 
-    // 1. Tim kiem dong chua tu khoa
+    // tim kiem dong chua tu khoa
     public List<Integer> findLines(String keyword) {
 
         if (keyword == null || keyword.isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Tu khoa tim kiem khong duoc rong"
-            );
+            throw new IllegalArgumentException("Tu khoa tim kiem khong duoc rong");
         }
 
         List<Integer> result = new ArrayList<>();
@@ -60,21 +56,15 @@ public class DocumentService {
         return result;
     }
 
-    // 2. Thay the lan xuat hien dau tien trong tai lieu
-    public boolean replaceFirstMatch(
-            String target,
-            String replacement) {
+    // thay the lan xuat hien dau tien trong tai lieu
+    public boolean replaceFirstMatch(String target, String replacement) {
 
         if (target == null || target.isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Tu khoa can thay khong duoc rong"
-            );
+            throw new IllegalArgumentException("Tu khoa can thay khong duoc rong");
         }
 
         if (replacement == null) {
-            throw new IllegalArgumentException(
-                    "Noi dung thay the khong duoc null"
-            );
+            throw new IllegalArgumentException("Noi dung thay the khong duoc null");
         }
 
         for (LineNode node = document.getHead();
@@ -87,17 +77,9 @@ public class DocumentService {
 
             if (index != -1) {
 
-                String newText =
-                        oldText.substring(0, index)
-                                + replacement
-                                + oldText.substring(index + target.length());
+                String newText = oldText.substring(0, index) + replacement + oldText.substring(index + target.length());
 
-                EditLineCommand command =
-                        new EditLineCommand(
-                                node,
-                                oldText,
-                                newText
-                        );
+                EditLineCommand command = new EditLineCommand(node,oldText,newText);
 
                 historyManager.executeCommand(command);
 
@@ -108,21 +90,17 @@ public class DocumentService {
         return false;
     }
 
-    // 3. Thay the tat ca cac lan xuat hien
+    // thay the tat ca cac lan xuat hien
     public int replaceAll(
             String target,
             String replacement) {
 
         if (target == null || target.isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Tu khoa can thay khong duoc rong"
-            );
+            throw new IllegalArgumentException("Tu khoa can thay khong duoc rong");
         }
 
         if (replacement == null) {
-            throw new IllegalArgumentException(
-                    "Noi dung thay the khong duoc null"
-            );
+            throw new IllegalArgumentException("Noi dung thay the khong duoc rong");
         }
 
         List<EditLineCommand> commands = new ArrayList<>();
@@ -150,12 +128,7 @@ public class DocumentService {
                         replacement
                 );
 
-                EditLineCommand command =
-                        new EditLineCommand(
-                                node,
-                                oldText,
-                                newText
-                        );
+                EditLineCommand command =new EditLineCommand(node, oldText, newText);
 
                 commands.add(command);
 
@@ -163,14 +136,13 @@ public class DocumentService {
             }
         }
 
-        // Khong tim thay thi khong tao lenh Undo
+        // khong tim thay thi khong tao lenh Undo
         if (commands.isEmpty()) {
             return 0;
         }
 
-        // Gom cac lenh sua thanh mot lenh duy nhat
-        BatchReplaceCommand batch =
-                new BatchReplaceCommand(commands);
+        // gom cac lenh sua thanh mot lenh duy nhat
+        BatchReplaceCommand batch = new BatchReplaceCommand(commands);
 
         historyManager.executeCommand(batch);
 
@@ -185,22 +157,22 @@ public class DocumentService {
                 StandardCharsets.UTF_8
         );
 
-        // Xoa lich su Undo/Redo cua tai lieu cu
+        // xoa lich su Undo/Redo cua tai lieu cu
         historyManager.resetAll();
 
-        // Xoa noi dung tai lieu cu
+        // xoa noi dung tai lieu cu
         document.clear();
 
-        // Them tung dong vao danh sach lien ket
+        // them tung dong vao danh sach lien ket
         for (String line : lines) {
             document.appendLine(line);
         }
 
-        // Luu duong dan file hien tai
+        // luu duong dan file hien tai
         currentFile = path.toAbsolutePath().normalize();
     }
 
-    // 5. Luu file
+    // luu file
     public void saveFile(Path path) throws IOException {
 
         List<String> lines = new ArrayList<>();
@@ -213,14 +185,10 @@ public class DocumentService {
             lines.add(node.getText());
         }
 
-        // Ghi noi dung xuong file
-        Files.write(
-                path,
-                lines,
-                StandardCharsets.UTF_8
-        );
+        // ghi noi dung xuong file
+        Files.write(path, lines, StandardCharsets.UTF_8);
 
-        // Cap nhat duong dan file hien tai
+        // cap nhat duong dan file hien tai
         currentFile = path.toAbsolutePath().normalize();
     }
 }
