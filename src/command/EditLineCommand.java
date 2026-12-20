@@ -34,23 +34,31 @@ public class EditLineCommand implements EditCommand {
         this.document = document;
         this.targetNode = targetNode;
         this.targetIndex = targetIndex;
-        this.cursorBefore = document.getCursor();
-        this.cursorIndexBefore = document.getCursorIndex();
+        this.cursorBefore = (document != null) ? document.getCursor() : null; //ho tro cho constructor 3 tham so
+        this.cursorIndexBefore = (document != null) ? document.getCursorIndex() : -1; // tuong tu
         this.oldText = oldText;
         this.newText = newText;
         this.lastEditTime = System.nanoTime();
+    }
+    // Them constructor vi o Service goi constructor 3 tham so
+    public EditLineCommand(LineNode targetNode, String oldText, String newText) {
+        this(null, targetNode, -1, oldText, newText);
     }
 
     @Override
     public void execute() {
         targetNode.setContent(newText);
-        document.setCursor(targetNode, targetIndex);
+        if (document != null) {
+            document.setCursor(targetNode, targetIndex);
+        }
     }
 
     @Override
     public void undo() {
         targetNode.setContent(oldText);
-        document.setCursor(cursorBefore, cursorIndexBefore);
+        if (document != null) {
+            document.setCursor(cursorBefore, cursorIndexBefore);
+        }
     }
 
     /**

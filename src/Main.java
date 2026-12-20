@@ -1,13 +1,31 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import cli.CommandLineUI;
+import command.HistoryManager;
+import datastructure.LineDoublyLinkedList;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import service.DocumentService;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+public class Main {
+    // Gioi han RAM uoc luong cho lich su Undo/Redo (VD: 512 KB)
+    private static final long DEFAULT_HISTORY_MEMORY_BYTES = 512L * 1024L;
+
+    public static void main(String[] args) {
+        LineDoublyLinkedList document = new LineDoublyLinkedList();
+        HistoryManager historyManager = new HistoryManager(DEFAULT_HISTORY_MEMORY_BYTES);
+        DocumentService service = new DocumentService(document, historyManager);
+
+        // Tuy chon: mo san file neu nguoi dung truyen duong dan qua tham so dong lenh
+        if (args != null && args.length > 0 && !args[0].isBlank()) {
+            Path initialFile = Paths.get(args[0].trim());
+            try {
+                service.openFile(initialFile);
+                System.out.println("[OK] Da mo tep khoi tao: " + initialFile);
+            } catch (Exception e) {
+                System.out.println("[WARN] Khong mo duoc tep khoi tao '" + initialFile + "': " + e.getMessage());
+            }
+        }
+
+        CommandLineUI ui = new CommandLineUI(service);
+        ui.start();
     }
 }

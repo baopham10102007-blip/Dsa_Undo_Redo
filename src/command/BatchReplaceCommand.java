@@ -34,4 +34,14 @@ public class BatchReplaceCommand implements EditCommand {
             commands.get(i).undo();
         }
     }
+
+    @Override
+    public long estimateMemoryBytes() {
+        //tong uoc luong cac lenh con
+        long total = 64L;
+        for (EditLineCommand command : commands) {
+            total += command.estimateMemoryBytes();
+        }
+        return total;
+    }
 }

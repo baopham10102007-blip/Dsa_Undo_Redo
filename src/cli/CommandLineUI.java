@@ -136,7 +136,8 @@ public class CommandLineUI {
                     System.out.println("[INFO] Noi dung khong thay doi.");
                     break;
                 }
-                history.executeCommand(new EditLineCommand(doc, cur, cur.content, arg));
+                int lineIndex = doc.getCursorIndex(); // hoặc biến đếm dòng hiện tại nếu có
+                history.executeCommand(new EditLineCommand(doc, cur, lineIndex, cur.content, arg));
             }
             case "delete", "del" -> {
                 if (doc.isEmpty() || doc.getCursor() == null) {
