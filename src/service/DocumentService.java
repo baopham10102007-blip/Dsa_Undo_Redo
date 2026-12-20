@@ -44,7 +44,7 @@ public class DocumentService {
 
         for (LineNode node = document.getHead(); node != null; node = node.getNext()) {
 
-            if (node.getText().contains(keyword)) {
+            if (node.getContent().contains(keyword)) {
                 result.add(lineNumber);
             }
 
@@ -55,8 +55,7 @@ public class DocumentService {
     }
 
     // thay the lan xuat hien dau tien trong tai lieu
-    public boolean replaceFirstMatch(String target, String replacement) {
-
+    public int replaceFirstMatch(String target, String replacement) {
         if (target == null || target.isEmpty()) {
             throw new IllegalArgumentException("Tu khoa can thay khong duoc rong");
         }
@@ -69,23 +68,24 @@ public class DocumentService {
              node != null;
              node = node.getNext()) {
 
-            String oldText = node.getText();
+            String oldText = node.getContent();
+            if (oldText == null) {
+                continue;
+            }
 
             int index = oldText.indexOf(target);
-
             if (index != -1) {
+                String newText = oldText.substring(0, index)
+                        + replacement
+                        + oldText.substring(index + target.length());
 
-                String newText = oldText.substring(0, index) + replacement + oldText.substring(index + target.length());
-
-                EditLineCommand command = new EditLineCommand(node,oldText,newText);
-
+                EditLineCommand command = new EditLineCommand(node, oldText, newText);
                 historyManager.executeCommand(command);
-
-                return true;
+                return 1;
             }
         }
 
-        return false;
+        return 0;
     }
 
     // thay the tat ca cac lan xuat hien
@@ -105,7 +105,7 @@ public class DocumentService {
 
         for (LineNode node = document.getHead(); node != null; node = node.getNext()) {
 
-            String oldText = node.getText();
+            String oldText = node.getContent();
 
             if (oldText.contains(target)) {
 
@@ -168,7 +168,7 @@ public class DocumentService {
         // Duyet danh sach lien ket tu dau den cuoi
         for (LineNode node = document.getHead(); node != null; node = node.getNext()) {
 
-            lines.add(node.getText());
+            lines.add(node.getContent());
         }
 
         // ghi noi dung xuong file
@@ -176,5 +176,21 @@ public class DocumentService {
 
         // cap nhat duong dan file hien tai
         currentFile = path.toAbsolutePath().normalize();
+    }
+    // sua them 3 method dc su dung o CLI
+    public LineDoublyLinkedList getDocument() {
+        return document;
+    }
+
+    public HistoryManager getHistoryManager() {
+        return historyManager;
+    }
+
+    public String getCurrentFileName() {
+        if (currentFile == null) {
+            return "untitled.txt";
+        }
+        Path fileName = currentFile.getFileName();
+        return fileName != null ? fileName.toString() : "untitled.txt";
     }
 }
