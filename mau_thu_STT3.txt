@@ -1,0 +1,20 @@
+Tài liệu này được tạo để kiểm thử chức năng DocumentService.
+Java là ngôn ngữ lập trình hướng đối tượng.
+Sinh viên đang học Java cơ bản.
+Java giúp xây dựng ứng dụng desktop và web.
+Một dòng có hai lần xuất hiện: Java và Java.
+Chữ java viết thường được dùng để kiểm tra tìm kiếm phân biệt chữ hoa và chữ thường.
+Chức năng Undo khôi phục nội dung trước đó.
+Chức năng Redo áp dụng lại thao tác vừa hoàn tác.
+Tìm kiếm Java sẽ trả về các dòng có chứa từ khóa.
+Thay thế Java bằng Kotlin để kiểm tra replaceFirstMatch.
+replaceAll với Java cần thay thế tất cả vị trí.
+Java trong dòng này xuất hiện một lần.
+Dòng này không chứa từ khóa cần tìm.
+Lập trình Java cần được luyện tập thường xuyên.
+Java và Java nằm trên cùng một dòng.
+Tệp văn bản được đọc và ghi bằng mã hóa UTF-8.
+Thao tác thay thế Java có thể được Undo.
+Kiểm thử tệp với từ khóa Java và từ khóa không tồn tại.
+Lưu tài liệu sau khi chỉnh sửa để kiểm tra saveFile.
+Dòng cuối cùng của bộ dữ liệu kiểm thử.
