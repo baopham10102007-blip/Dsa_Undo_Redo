@@ -1,8 +1,16 @@
 # Undo / Redo Text Editor
 
 **Đồ án môn Cấu trúc dữ liệu và Giải thuật – Chủ đề 6**  
+**Tên Nhóm:** Nhóm 3
 **Đề tài:** Trình soạn thảo văn bản dòng lệnh có chức năng Undo / Redo  
 **Ngôn ngữ:** Java (JDK 17 trở lên)
+
+| STT | MSSV | Họ và tên |
+|---:|---|---|
+| 1 | 25162008 | Phạm Gia Bảo |
+| 2 | 25162064 | Hoàng Lê Anh Khoa |
+| 3 | 25162071 | Nguyễn Thanh Liêm |
+| 4 | 25162057 | Nguyễn Thế Khang |
 
 ## 1. Giới thiệu
 
