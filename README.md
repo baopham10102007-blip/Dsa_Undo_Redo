@@ -262,15 +262,7 @@ Tệp `ketqua_STT3_test.txt` được tạo tại thư mục làm việc hiện 
 - **Lưu tệp:** `DocumentService.saveFile()` duyệt danh sách liên kết, gom nội dung các dòng vào `ArrayList`, sau đó ghi bằng `Files.write()` với UTF-8.
 - **Giới hạn lịch sử:** `Main.java` đặt mức giới hạn mặc định là `512 * 1024` byte (512 KB) theo cơ chế ước lượng của project. Đây không phải số đo chính xác heap RAM mà JVM đang sử dụng.
 
-## 9. Giới hạn đã biết của phiên bản này
-
-1. `src/util/BenchmarkRunner.java` hiện chỉ có khai báo package và lớp rỗng; chức năng đo thời gian chạy và bộ nhớ chưa được triển khai trong ZIP này.
-2. Phần hướng dẫn lệnh ban đầu của `CommandLineUI` có nhắc `viewall`, nhưng `handleCommand()` chưa có nhánh xử lý lệnh này. Giao diện hiện tại đã hiển thị toàn bộ các dòng trong màn hình mặc định; không cần dùng `viewall`.
-3. Thông báo Console của lệnh `replaceall` hiện ghi số lượng là “dong”, trong khi `DocumentService.replaceAll()` trả về **số lần xuất hiện được thay thế**. Với dữ liệu mẫu, giá trị trả về là 14 lần trên 12 dòng.
-4. ZIP hiện tại đi kèm bộ dữ liệu mẫu 20 dòng `mau_thu_STT3.txt`; không có tệp mẫu 10.000 dòng.
-5. `openFile()` sử dụng `Files.readAllLines()`, tức nạp toàn bộ nội dung tệp vào bộ nhớ trước khi đưa từng dòng vào danh sách liên kết. Với tệp rất lớn, có thể cân nhắc xử lý theo luồng bằng `BufferedReader`.
-
-## 10. Thông tin đồ án
+## 9. Thông tin đồ án
 
 - **Tên đề tài:** Trình soạn thảo văn bản dòng lệnh có Undo / Redo.
 - **Môn học:** Cấu trúc dữ liệu và Giải thuật.
