@@ -1,6 +1,7 @@
 # Undo / Redo Text Editor
 
 - **Tên nhóm:** Nhóm 3 lớp: 08
+- **Tên lớp:** Lớp: 08
 - **Tên đề tài:** Trình soạn thảo văn bản dòng lệnh có chức năng Undo / Redo (Undo / Redo Text Editor).
 - **Môn học:** Cấu trúc dữ liệu và Giải thuật (CTDL-GT).
 - **Ngôn ngữ lập trình:** Java (JDK 17 trở lên).
