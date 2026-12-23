@@ -2,7 +2,6 @@
 
 **Đồ án môn Cấu trúc dữ liệu và Giải thuật – Chủ đề 6**  
 **Tên Nhóm:** Nhóm 3
-
 **Đề tài:** Trình soạn thảo văn bản dòng lệnh có chức năng Undo / Redo  
 **Ngôn ngữ:** Java (JDK 17 trở lên)
 
