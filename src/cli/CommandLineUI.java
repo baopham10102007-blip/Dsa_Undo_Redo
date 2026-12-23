@@ -8,7 +8,6 @@ import java.util.*;
 import service.DocumentService;
 
 public class CommandLineUI {
-    private static final int VIEW_RADIUS = 8; // Hien thi toi da ~17 dong quanh con tro de gon man hinh
     private final DocumentService service;
     private final Scanner scanner;
 
@@ -37,13 +36,13 @@ public class CommandLineUI {
     }
 
     private void printBanner() {
-        System.out.println("        CHU DE 6: TRINH SOAN THAO VAN BAN DONG LENH (UNDO / REDO)         ");
+        System.out.println("        CHU DE 6: TRINH SOAN THAO VAN BAN CO UNDO / REDO         ");
         System.out.println("==========================================================================");
     }
 
 
     private void printHelpCompact() {
-        System.out.println("Lenh dieu huong : up | down | goto <line> | viewall");
+        System.out.println("Lenh dieu huong : up | down | goto <line>");
         System.out.println("Lenh bien tap   : insert <text> | edit <text> | delete");
         System.out.println("Tim & Thay the  : find <kw> | replace <old> <new> | replaceall <old> <new>");
         System.out.println("Lich su & Tep   : undo | redo | stats | open <path> | save <path> | help | exit");
@@ -222,8 +221,8 @@ public class CommandLineUI {
                 double usedKb = history.getCurrentMemoryBytes() / 1024.0;
                 double maxKb = history.getMaxMemoryBytes() / 1024.0;
                 System.out.println(String.format(Locale.US,
-                        "[STATS] Lines=%d | UndoStack=%d | RedoStack=%d | HistoryRAM=%.2f / %.2f KB",
-                        doc.size(), history.undoSize(), history.redoSize(), usedKb, maxKb));
+                        "[STATS] Lines=%d | UndoStack=%d | RedoStack=%d ",
+                        doc.size(), history.undoSize(), history.redoSize()));
             }
             default -> System.out.println("[ERR] Lenh khong hop le: \"" + cmd + "\". Go 'help' de xem danh sach lenh.");
         }
