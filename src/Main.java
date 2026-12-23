@@ -6,12 +6,10 @@ import java.nio.file.Paths;
 import service.DocumentService;
 
 public class Main {
-    // Gioi han RAM uoc luong cho lich su Undo/Redo (VD: 512 KB)
-    private static final long DEFAULT_HISTORY_MEMORY_BYTES = 512L * 1024L;
 
     public static void main(String[] args) {
         LineDoublyLinkedList document = new LineDoublyLinkedList();
-        HistoryManager historyManager = new HistoryManager(DEFAULT_HISTORY_MEMORY_BYTES);
+        HistoryManager historyManager = new HistoryManager(HistoryManager.UNLIMITED_MEMORY);
         DocumentService service = new DocumentService(document, historyManager);
 
         // Tuy chon: mo san file neu nguoi dung truyen duong dan qua tham so dong lenh

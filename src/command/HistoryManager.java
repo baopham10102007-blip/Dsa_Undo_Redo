@@ -21,8 +21,10 @@ public class HistoryManager {
     private long redoMemoryBytes;
     private boolean mergeAllowed;
 
+    public static final long UNLIMITED_MEMORY = -1L;
+
     public HistoryManager(long maxMemoryBytes) {
-        if (maxMemoryBytes < 0) {
+        if (maxMemoryBytes < 0 && maxMemoryBytes != UNLIMITED_MEMORY) {
             throw new IllegalArgumentException("History memory limit must not be negative.");
         }
         this.maxMemoryBytes = maxMemoryBytes;
@@ -86,9 +88,15 @@ public class HistoryManager {
      * Neu mot lenh lon hon nguong, van ap dung len van ban nhung khong Undo duoc.
      */
     private void enforceMemoryLimit() {
+        if (maxMemoryBytes == UNLIMITED_MEMORY) {
+            return; // Khong cat lich su giu toan bo undo/redo
+        }
         while (currentMemoryBytes > maxMemoryBytes && !undoStack.isEmpty()) {
             EditCommand oldest = undoStack.removeBottom();
-            currentMemoryBytes -= oldest.estimateMemoryBytes();
+            if (oldest == null) {
+                break;
+            }
+            currentMemoryBytes = Math.max(0L, currentMemoryBytes - oldest.estimateMemoryBytes());
         }
         if (undoStack.isEmpty()) {
             mergeAllowed = false;

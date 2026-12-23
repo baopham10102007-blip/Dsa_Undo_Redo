@@ -94,11 +94,15 @@ public class CommandLineUI {
             case "up" -> {
                 if (!doc.moveUp()) {
                     System.out.println("[INFO] Dang o dong dau tien hoac van ban rong.");
+                } else {
+                    history.breakMerge();
                 }
             }
             case "down" -> {
                 if (!doc.moveDown()) {
                     System.out.println("[INFO] Dang o dong cuoi cung hoac van ban rong.");
+                } else {
+                    history.breakMerge();
                 }
             }
             case "goto" -> {
@@ -110,6 +114,8 @@ public class CommandLineUI {
                     int target = Integer.parseInt(arg.trim());
                     if (!doc.goToLine(target)) {
                         System.out.println("[ERR] So dong khong hop le (1.." + doc.size() + ").");
+                    } else {
+                        history.breakMerge();
                     }
                 } catch (NumberFormatException e) {
                     System.out.println("[ERR] So dong phai la so nguyen. Vi du: goto 2");

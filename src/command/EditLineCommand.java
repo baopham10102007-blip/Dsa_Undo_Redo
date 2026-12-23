@@ -47,6 +47,9 @@ public class EditLineCommand implements EditCommand {
 
     @Override
     public void execute() {
+        if (targetNode == null) {
+            return;
+        }
         targetNode.setContent(newText);
         if (document != null) {
             document.setCursor(targetNode, targetIndex);
@@ -55,6 +58,9 @@ public class EditLineCommand implements EditCommand {
 
     @Override
     public void undo() {
+        if (targetNode == null) {
+            return;
+        }
         targetNode.setContent(oldText);
         if (document != null) {
             document.setCursor(cursorBefore, cursorIndexBefore);
