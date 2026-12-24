@@ -22,11 +22,6 @@ public class LineDoublyLinkedList {
     public void setCursor(LineNode cursor) {
         this.cursor = cursor;
     }
-    // Overload 2 tham so de tuong thich voi DeleteLineCommand, EditLineCommand, InsertLineCommand
-    public void setCursor(LineNode cursor, int index) {
-        this.cursor = cursor;
-    }
-
     // Tra ve tong so dong
     public int size() {
         return lineCount;
