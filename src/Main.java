@@ -12,6 +12,7 @@ public class Main {
         HistoryManager historyManager = new HistoryManager(HistoryManager.UNLIMITED_MEMORY);
         DocumentService service = new DocumentService(document, historyManager);
         CommandLineUI ui = new CommandLineUI(service);
+        
         ui.start();
     }
 }
