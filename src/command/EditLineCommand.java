@@ -63,7 +63,7 @@ public class EditLineCommand implements EditCommand {
         }
         targetNode.setContent(oldText);
         if (document != null) {
-            document.setCursor(cursorBefore, cursorIndexBefore);
+            document.setCursor(cursorBefore);
         }
     }
 
