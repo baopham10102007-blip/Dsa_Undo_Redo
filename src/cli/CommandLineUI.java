@@ -44,7 +44,7 @@ public class CommandLineUI {
     private void printHelpCompact() {
         System.out.println("Lenh dieu huong : up | down | goto <line>");
         System.out.println("Lenh bien tap   : insert <text> | edit <text> | delete");
-        System.out.println("Tim & Thay the  : find <kw> | replace <old> <new> | replaceall <old> <new>");
+        System.out.println("Tim & Thay the  : find <kw> | replace \"<old>\" \"<new>\" | replaceall \"<old>\" \"<new>\"");
         System.out.println("Lich su & Tep   : undo | redo | stats | open <path> | save <path> | help | exit");
     }
 
@@ -176,19 +176,17 @@ public class CommandLineUI {
             case "replace", "replaceall" -> {
                 String[] pair = parseTwoQuotedOrSpacedArgs(arg);
                 if (pair == null) {
-                    System.out.println("[ERR] Cu phap: " + cmd + " <tu_cu> <tu_moi>");
+                    System.out.println("[ERR] Cu phap dung: " + cmd + " \"<tu_cu>\" \"<tu_moi>\"");
                     break;
                 }
                 if (pair[0].isEmpty()) {
                     System.out.println("[ERR] Tu khoa tim kiem khong duoc rong.");
                     break;
                 }
-                if ("replaceall".equals(cmd)) {
-                    int count = service.replaceAll(pair[0], pair[1]);
-                    System.out.println("[OK] Da thay the tren " + count + " dong.");
+                if ("replace".equals(cmd)) {
+                    service.replaceFirstMatch(pair[0], pair[1]);
                 } else {
-                    int count = service.replaceFirstMatch(pair[0], pair[1]);
-                    System.out.println(count > 0 ? "[OK] Da thay the 1 lan." : "[INFO] Khong tim thay tu khoa.");
+                    service.replaceAll(pair[0], pair[1]);
                 }
             }
             case "open" -> {
@@ -229,26 +227,12 @@ public class CommandLineUI {
         return true;
     }
 
-    // Ho tro ca dang: replace foo bar hoac replace "foo bar" "baz"
     private String[] parseTwoQuotedOrSpacedArgs(String arg) {
-        String s = arg.trim();
-        if (s.isEmpty()) return null;
-        if (s.startsWith("\"")) {
-            int endFirst = s.indexOf('"', 1);
-            if (endFirst < 0) return null;
-            String first = s.substring(1, endFirst);
-            String rest = s.substring(endFirst + 1).trim();
-            if (rest.isEmpty()) return null;
-            if (rest.startsWith("\"")) {
-                int endSecond = rest.indexOf('"', 1);
-                if (endSecond < 0) return null;
-                return new String[]{first, rest.substring(1, endSecond)};
-            }
-            String[] secondParts = rest.split("\\s+", 2);
-            return new String[]{first, secondParts[0]};
-        }
-        String[] parts = s.split("\\s+", 2);
-        if (parts.length < 2) return null;
-        return new String[]{parts[0], parts[1]};
+        if (arg == null) return null;
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("^\"([^\"]+)\"\\s+\"([^\"]*)\"$")
+                .matcher(arg.trim());
+        if (!m.matches()) return null;
+        return new String[]{m.group(1), m.group(2)};
     }
 }
