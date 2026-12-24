@@ -52,7 +52,7 @@ public class EditLineCommand implements EditCommand {
         }
         targetNode.setContent(newText);
         if (document != null) {
-            document.setCursor(targetNode, targetIndex);
+            document.setCursor(targetNode);
         }
     }
 

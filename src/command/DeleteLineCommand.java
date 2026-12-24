@@ -46,9 +46,9 @@ public class DeleteLineCommand implements EditCommand {
     @Override
     public void execute() {
         // Redo co the xay ra sau khi nguoi dung da nhay dong.
-        document.setCursor(targetNode, deletedIndex);
+        document.setCursor(targetNode);
         document.removeNode(targetNode);
-        document.setCursor(cursorAfter, cursorIndexAfter);
+        document.setCursor(cursorAfter);
     }
 
     @Override
