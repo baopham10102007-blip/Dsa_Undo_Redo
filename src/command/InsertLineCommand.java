@@ -44,16 +44,16 @@ public class InsertLineCommand implements EditCommand {
         } else {
             // Redo: noi lai nut da co, khong tao nut moi.
             document.insertBetween(previousNode, nextNode, insertedNode);
-            document.setCursor(insertedNode, insertedIndex);
+            document.setCursor(insertedNode);
         }
     }
 
     @Override
     public void undo() {
         // Dua cursor toi nut se xoa de chi so dong khong lech.
-        document.setCursor(insertedNode, insertedIndex);
+        document.setCursor(insertedNode);
         document.removeNode(insertedNode);
-        document.setCursor(cursorBefore, cursorIndexBefore);
+        document.setCursor(cursorBefore);
     }
 
     @Override
