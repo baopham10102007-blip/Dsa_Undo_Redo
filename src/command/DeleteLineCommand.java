@@ -54,7 +54,7 @@ public class DeleteLineCommand implements EditCommand {
     @Override
     public void undo() {
         document.insertBetween(previousNode, nextNode, targetNode);
-        document.setCursor(targetNode, deletedIndex);
+        document.setCursor(targetNode);
     }
 
     @Override
