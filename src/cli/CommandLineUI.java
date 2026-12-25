@@ -87,7 +87,7 @@ public class CommandLineUI {
         HistoryManager history = service.getHistoryManager();
         switch (cmd) {
             case "help" -> printHelpCompact();
-            case "exit", "quit" -> {
+            case "exit", "quit","out"-> {
                 return false;
             }
             case "up" -> {

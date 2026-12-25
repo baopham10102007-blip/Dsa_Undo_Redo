@@ -13,7 +13,7 @@ import datastructure.LineNode;
  */
 public class EditLineCommand implements EditCommand {
 
-    private static final long MERGE_WINDOW_NANOS = 5_000_000_000L;
+    private static final long MERGE_WINDOW_NANOS = 3_000_000_000L;
 
     private final LineDoublyLinkedList document;
     private final LineNode targetNode;
