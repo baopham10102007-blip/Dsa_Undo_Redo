@@ -216,11 +216,11 @@ public class CommandLineUI {
                 }
             }
             case "stats" -> {
-                double usedKb = history.getCurrentMemoryBytes() / 1024.0;
-                double maxKb = history.getMaxMemoryBytes() / 1024.0;
+                long usedKb = (long)history.getCurrentMemoryBytes() / 1024;
+                long maxKb = (long)history.getMaxMemoryBytes() / 1024;
                 System.out.println(String.format(Locale.US,
-                        "[STATS] Lines=%d | UndoStack=%d | RedoStack=%d ",
-                        doc.size(), history.undoSize(), history.redoSize()));
+                        "[STATS] Lines=%d | UndoStack=%d | RedoStack=%d | Free UndoMemory=%d KB",
+                        doc.size(), history.undoSize(), history.redoSize(), (maxKb-usedKb)));
             }
             default -> System.out.println("[ERR] Lenh khong hop le: \"" + cmd + "\". Go 'help' de xem danh sach lenh.");
         }
